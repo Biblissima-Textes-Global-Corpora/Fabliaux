@@ -1,0 +1,43 @@
+name: Update from Fabliaux
+# Weekly pull of the Fabliaux TEI P5 files, re-conversion, checks, and a pull request when something changed.
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch upstream
+        run: python scripts/fetch_upstream.py
+      - name: Biblissima lookup for new authors and works
+        run: python scripts/lookup_biblissima.py
+      - name: Convert
+        run: python scripts/build_corpus.py --workers 4
+      - name: Checks
+        run: |
+          python scripts/check_fidelity.py
+          python scripts/validate.py data --quiet
+          python scripts/check_catalog.py --allow-review
+          hooktest fabliaux-catalog.xml
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: bot/fabliaux-update
+          commit-message: "Update from Fabliaux (upstream commit ${{ github.run_id }})"
+          title: "Update from Fabliaux"
+          body: |
+            Automatic update: new upstream sha in `upstream.json`, converted files in `data/`, regenerated `fabliaux-catalog.xml`.
+            New authors or works have a `review` flag in `registry/*.tsv`: check the Biblissima candidates before merging.
+          delete-branch: true

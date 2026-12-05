@@ -1,0 +1,34 @@
+id	name	slug	kind	biblissima	method	review
+anonyme	Anonyme	anonyme	anonymous			
+haiseau	Haiseau	haiseau	author	Q22176	auto:label	
+henri-de-valenciennes	Henri de Valenciennes	henri-de-valenciennes	author	Q23400	auto:label	
+jean-bodel	Jean Bodel	jean-bodel	author	Q8317	bfm-registry	
+henri-d-andeli	Henri d'Andeli	henri-d-andeli	author	Q6754	auto:label	
+eustache-d-amiens	Eustache d'Amiens	eustache-d-amiens	author	Q4497	auto:label	
+jean-le-galois	Jean Le Galois	jean-le-galois	author	Q299645	auto:label	
+jean-de-conde	Jean de Conde	jean-de-conde	author	Q298698	auto:label	
+raimon-vidal	Raimon Vidal	raimon-vidal	author	Q14516	auto:label	
+rutebeuf	Rutebeuf	rutebeuf	author	Q15007	bfm-registry	
+guerin	Guerin	guerin	author		ambiguous:Q6220|Q22173	
+garin	Garin	garin	author	Q105668	auto:label	
+gautier-le-leu	Gautier Le Leu	gautier-le-leu	author	Q5263	auto:label	
+marie-de-france	Marie de France	marie-de-france	author	Q11282	bfm-registry	
+huon-l-archeveque	Huon l'archeveque	huon-l-archeveque	author	Q299944	auto:label	
+hue-piaucele	Hue Piaucele	hue-piaucele	author	Q22183	auto:label	
+philippe-de-remi-pere	Philippe de Remi pere	philippe-de-remi-pere	author	Q22310	manual:Philippe de Remi sire de Beaumanoir (father)	
+bernier	Bernier	bernier	author	Q2496	auto:label	
+colin-malet	Colin Malet	colin-malet	author	Q299795	auto:label	
+guillaume	Guillaume	guillaume	author	Q6269	"manual:label ""auteur de fabliaux"""	
+huon-le-roi-de-cambrai	Huon le Roi de Cambrai	huon-le-roi-de-cambrai	author	Q7207	auto:label	
+enguerrand-d-oisy	Enguerrand d'Oisy	enguerrand-d-oisy	author	Q299811	auto:label	
+guillaume-le-normand	Guillaume Le Normand	guillaume-le-normand	author	Q299908	auto:label	
+milon-d-amiens	Milon d'Amiens	milon-d-amiens	author	Q298753	auto:label	
+gautier-de-coinci	Gautier de Coinci	gautier-de-coinci	author	Q5259	bfm-registry	
+jehan	Jehan	jehan	author		ambiguous:Q8809|Q24050	
+douin-de-lavesne	Douin de Lavesne	douin-de-lavesne	author	Q298678	auto:label	
+jacques-de-baisieux	Jacques de Baisieux	jacques-de-baisieux	author	Q299448	auto:label	
+richard-bonier	Richard Bonier	richard-bonier	author	Q299646	auto:label	
+maire-du-hamel	Maire du Hamel	maire-du-hamel	author	Q298740	auto:label	
+courtebarbe	Courtebarbe	courtebarbe	author	Q3416	manual:variant Cortebarbe, 13th c.	
+durand	Durand	durand	author		ambiguous:Q22103|Q105636	
+watriquet-de-couvin	Watriquet de Couvin	watriquet-de-couvin	author	Q16513	auto:label	

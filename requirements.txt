@@ -1,0 +1,5 @@
+hooktest==2.0.0rc0
+dapytains==1.0.0rc5
+saxonche
+lxml
+pytest

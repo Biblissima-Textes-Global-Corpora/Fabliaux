@@ -1,0 +1,389 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title type="main" xml:lang="fro">Estula</title>
+            <author>Anonyme</author>
+         </titleStmt>
+         <editionStmt>
+            <edition>
+               <date>2026</date>
+            </edition>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="acorbellari">Alain Corbellari</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="alavrent">Alexei Lavrentiev</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="apinche">Ariane Pinche</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="blaid">Baptiste Laïd</name>
+            </respStmt>
+            <respStmt>
+               <resp>robot</resp>
+               <name xml:id="bot">bot bot</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="cguill01">Céline Guillot-Barbance</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="clachet">Claude Lachet</name>
+            </respStmt>
+            <respStmt>
+               <resp>editeur</resp>
+               <resp>chef de projet</resp>
+               <name xml:id="cpierreville">Corinne Pierreville</name>
+            </respStmt>
+            <respStmt>
+               <resp>relecteur</resp>
+               <resp>membre</resp>
+               <name xml:id="ggruber">Gauthier Grüber</name>
+            </respStmt>
+            <respStmt>
+               <resp>ingénieur</resp>
+               <name xml:id="jnuguet">Jules Nuguet</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="ngarnier">Nicolas Garnier</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="rbellon">Roger Bellon</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="rtrachsler">Richard Trachsler</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="veugene1">Valentine Eugène</name>
+            </respStmt>
+            <respStmt>
+               <resp>ingénieur</resp>
+               <name xml:id="myamagata">Moe Yamagata</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="djustine">Justine Dockx</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="ymosset">Yannick Mosset</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="jfritz">Jean-Marie Fritz</name>
+            </respStmt>
+            <respStmt>
+               <resp>membre</resp>
+               <name xml:id="fgingras">Francis Gingras</name>
+            </respStmt>
+         </editionStmt>
+         <extent>
+            <num xml:id="nb_tokens_given">1037</num>
+            <num xml:id="nb_mots_given">884</num>
+         </extent>
+         <publicationStmt>
+            <publisher>
+               <name>ENS de Lyon / UMR 5317 IHRIM, Base de français médiéval, projet Fabliaux</name>
+            </publisher>
+            <address>
+               <addrLine>15, parvis René Descartes</addrLine>
+               <addrLine>69342 Lyon BP7000 Cedex 07</addrLine>
+               <addrLine>Tél : 04 37 37 63 10</addrLine>
+               <addrLine>Mèl : bfm@ens-lyon.fr</addrLine>
+               <addrLine>http://bfm.ens-lyon.fr</addrLine>
+            </address>
+            <idno type="bfm">http://catalog.bfm-corpus.org/fabliaux/Estula_BnF-837</idno>
+            <idno type="doi">10.34847/nkl.33cbgk66</idno>
+<availability status="free">
+               <licence target="http://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <ab type="availability_bfm">Les Conditions générales d'utilisation de la Base de Français Médiéval (http://txm.bfm-corpus.org/bfm/files/CGU.pdf), 
+                        et notamment son Article 5 « PROPRIETE INTELLECTUELLE », s'appliquent à tous les textes de la BFM.</ab>
+                  <ab type="how_to_cite">
+                     <label>Comment citer ce texte :</label>
+                     <bibl>Estula, édité par Corinne Pierreville en collaboration avec Gauthier Grüber. Publié en ligne par l’ENS de Lyon dans la Base de français médiéval, 2026, http://catalog.bfm-corpus.org/fabliaux/Estula_BnF-837.</bibl>
+                        D'autres formules de citation de la BFM sont proposées sur la page web suivante :
+                        http://bfm.ens-lyon.fr/spip.php?article281.</ab>
+                  <ab type="availability_file">
+                     <label>Conditions d'utilisation de ce fichier :</label>
+                        Ce fichier numérique est composé du corps de texte médiéval (restauré par son ou ses éditeur(s) scientifique(s)), des apparats critiques (introductions, notes, glossaires, explications, du texte d'origine (ou des enrichissements) qui ont été réalisés dans le cadre de la restauration des textes par les Editeurs Scientifiques) et des suppléments numériques : balisage XML-TEI, métadonnées (teiHeader), balisage du discours direct, étiquetage morpho-syntaxique, lemmatisation. Le texte et les suppléments numériques sont libres de droit et peuvent à ce titre être téléchargés et réutilisés librement. Les apparats critiques sont soumis à une licence de type CC BY-NC-SA 3.0 FR  http://creativecommons.org/licenses/by-nc-sa/3.0/fr. Les Utilisateurs s’engagent à respecter les termes de cette licence. 
+                    </ab>
+                  <ab type="availability_txmweb" subtype="illimité">
+                     <label>Conditions d'utilisation par le portail BFM :</label>
+                        Pas de limitation dans l'usage des fonctionnalités. Téléchargement autorisé.</ab>
+               </licence>
+            </availability>
+         </publicationStmt>
+         <seriesStmt>
+            <ab type="corpus">Corpus FABLIAUX</ab>
+            <ab type="souscorpus">Souscorpus secondaire</ab>
+         </seriesStmt>
+         <sourceDesc>
+            <msDesc type="main" xml:id="BnF-837">
+               <msIdentifier>
+                  <settlement>Paris</settlement>
+                  <repository>Bibliothèque nationale de France</repository>
+                  <idno>français 837</idno>
+                  <idno type="URI" subtype="Notice" n="Arlima">https://www.arlima.net/mss/france/paris/bibliotheque_nationale_de_france/francais/837.html</idno>
+                  <idno type="URI" subtype="Notice" n="Jonas">http://jonas.irht.cnrs.fr/manuscrit/45562</idno>
+                  <idno type="URI" subtype="Notice" n="Archives_et_manuscrits">https://archivesetmanuscrits.bnf.fr/ark:/12148/cc51085n</idno>
+                  <idno type="URI" subtype="Data" n="Biblissima">
+https://data.biblissima.fr/entity/Q52505</idno>
+                  <idno type="URI" subtype="Fac-similé">https://gallica.bnf.fr/ark:/12148/btv1b55013464t</idno>
+                  <idno type="URI" subtype="Manifeste_IIIF">https://gallica.bnf.fr/iiif/ark:/12148/btv1b55013464t/manifest.json</idno>
+               </msIdentifier>
+               <msContents>
+                  <msItem xml:id="Estula_BnF-837">
+                     <locus>f. 227vb-228va</locus>
+                     <title>Estula</title>
+                  </msItem>
+                  </msContents>
+               <history>
+                  <origin notBefore="1290-01-01" notAfter="1299-12-31">
+                     <p>fin 13e s.</p>
+                  </origin>
+               </history>
+               <additional>
+                  <ab type="credits"/>
+               </additional>
+            </msDesc>
+            <msDesc type="other" xml:id="Bern-354">
+               <msIdentifier>
+                  <settlement>Bern</settlement>
+                  <repository>Burgerbibliothek</repository>
+                  <idno>354</idno>
+                  <idno type="URI" subtype="Notice" n="Arlima">https://www.arlima.net/mss/suisse/bern/burgerbibliothek/354.html</idno>
+                  <idno type="URI" subtype="Notice" n="Jonas">http://jonas.irht.cnrs.fr/manuscrit/8202</idno>
+                  <idno type="URI" subtype="Data" n="Biblissima">
+https://data.biblissima.fr/entity/Q217870</idno>
+                  <idno type="URI" subtype="Fac-similé">https://www.e-codices.unifr.ch/fr/list/one/bbb/0354</idno>
+                  <idno type="URI" subtype="Manifeste_IIIF">https://www.e-codices.unifr.ch/metadata/iiif/bbb-0354/manifest.json</idno>
+               </msIdentifier>
+               <msContents>
+                  <msItem xml:id="Estula_Bern-354">
+                     <locus>f. 116rb-117rb</locus>
+                     <title>Estula</title>
+                  </msItem>
+                  </msContents>
+               <history>
+                  <origin notBefore="1250-01-01" notAfter="1310-12-31">
+                     <p>fin 13e s.</p>
+                  </origin>
+               </history>
+               <additional>
+                  <ab type="credits"/>
+               </additional>
+            </msDesc>
+            <msDesc type="other" xml:id="BnF-19152">
+               <msIdentifier>
+                  <settlement>Paris</settlement>
+                  <repository>Bibliothèque nationale de France</repository>
+                  <idno>français 19152</idno>
+                  <idno type="URI" subtype="Notice" n="Arlima">https://www.arlima.net/mss/france/paris/bibliotheque_nationale_de_france/francais/19152.html</idno>
+                  <idno type="URI" subtype="Notice" n="Jonas">http://jonas.irht.cnrs.fr/manuscrit/45865</idno>
+                  <idno type="URI" subtype="Notice" n="Archives_et_manuscrits">https://archivesetmanuscrits.bnf.fr/ark:/12148/cc48361n</idno>
+                  <idno type="URI" subtype="Data" n="Biblissima">
+https://data.biblissima.fr/entity/Q48011</idno>
+                  <idno type="URI" subtype="Fac-similé">https://gallica.bnf.fr/ark:/12148/btv1b52513419n</idno>
+                  <idno type="URI" subtype="Manifeste_IIIF">https://gallica.bnf.fr/iiif/ark:/12148/btv1b52513419n/manifest.json</idno>
+               </msIdentifier>
+               <msContents>
+                  <msItem xml:id="Estula_BnF-19152">
+                     <locus>f. 51rb-51vb</locus>
+                     <title>Estula</title>
+                  </msItem>
+                  </msContents>
+               <history>
+                  <origin notBefore="1250-01-01" notAfter="1299-12-31">
+                     <p>2e moitié du 13e s.</p>
+                  </origin>
+               </history>
+               <additional>
+                  <ab type="credits"/>
+               </additional>
+            </msDesc>
+         </sourceDesc>
+      </fileDesc>
+      <profileDesc>
+         <creation>
+            <title type="main" xml:lang="fro">Estula</title>
+            <title type="alt" key="Traduction">Estula</title>
+            <date notBefore="1200-01-01" notAfter="1233-12-31" when="1216-12-31">1er tiers du 13e s.</date>
+            <region type="dialecte_oeuvre">Non défini</region>
+            <idno type="INV" subtype="NRCF">38</idno>
+            <idno type="URI" n="Jonas">https://jonas.irht.cnrs.fr/oeuvre/8934</idno>
+            <idno type="URI" n="Arlima">https://arlima.net/no/567</idno>
+         </creation>
+         <langUsage>
+            <language ident="fro"/>
+         </langUsage>
+         <textClass>
+            <keywords scheme="http://authorities.bfm-corpus.org">
+               <term type="domaine">littérature</term>
+               <term type="genre" cert="low">Fabliau</term>
+               <term type="forme">vers</term>
+               <term type="relation">non renseigné</term>
+            </keywords>
+         </textClass>
+      </profileDesc>
+      <revisionDesc>
+         <change who="#cpierreville" when="2026-04-23T12:56:03" n="v2.0">Utilisation du fichier Estula[BnF 837]v2.0.docx</change>
+         <change who="#bot" when="2026-04-23" n="v2.0">Transformation avec Oxgarage du fichier Estula[BnF 837]2.0.docx</change>
+         <change who="#ggruber" when="2026-04-28T19:40:46" n="v2.0">Utilisation du fichier Estula[BnF 837]v2.0_relu GG.docx</change>
+         <change who="#cpierreville" when="2026-05-06T10:09:33" n="v2.1">Utilisation du fichier Estula[BnF 837]v2.1.docx</change>
+         <change who="#bot" when="2026-05-06" n="v2.1">Transformation avec Oxgarage du fichier Estula[BnF 837]2.1.docx</change>
+         <change who="#cpierreville" when="2026-05-10T09:11:45" n="v2.2">Utilisation du fichier Estula[BnF 837]v2.2.docx</change>
+         <change who="#bot" when="2026-05-11" n="v2.2">Transformation avec Oxgarage du fichier Estula[BnF 837]2.2.docx</change>
+      </revisionDesc>
+   </teiHeader>
+   <text source="Estula_BnF-837">
+      <body>
+         <pb n="227v" xml:id="pb_1" facs="https://gallica.bnf.fr/iiif/ark:/12148/btv1b55013464t/f464/full/pct:50/0/native.jpg"/>
+         <cb n="227vb"/>
+         <div>
+            <head>
+               <pc xml:id="w_Estula_BnF837_1">
+                  <choice>
+                     <orig>¶</orig>
+                     <reg>¶</reg>
+                  </choice>
+               </pc>
+               <w xml:id="w_Estula_BnF837_2">La</w>
+               <w xml:id="w_Estula_BnF837_3">fable</w>
+               <w xml:id="w_Estula_BnF837_4">d’</w>
+               <w xml:id="w_Estula_BnF837_5"><choice><orig>e</orig><reg>E</reg></choice>stula</w>
+               <note type="philologique">
+                  <p rend="footnote text" style="text-align: justify;">Le titre est d’une main du 14e ou du 15e siècle.</p>
+               </note>
+            </head>
+            <lb/>
+            <lg>
+               <l n="1">
+                  <lb n="1"/>
+                  <w xml:id="w_Estula_BnF837_6"><g type="initiale" rend="size(8) sizeAct(8) color(gold)">I</g>l</w>
+                  <w xml:id="w_Estula_BnF837_7">estoient</w>
+                  <w xml:id="w_Estula_BnF837_8"><choice><orig>i</orig><reg>j</reg></choice>adis</w>
+                  <w xml:id="w_Estula_BnF837_9">dui</w>
+                  <w xml:id="w_Estula_BnF837_10">frere</w>
+               </l>
+               <l n="2">
+                  <lb n="2"/>
+                  <w xml:id="w_Estula_BnF837_11"><choice><orig>S</orig><reg>s</reg></choice>anz</w>
+                  <w xml:id="w_Estula_BnF837_12"><ex>con</ex>seil</w>
+                  <w xml:id="w_Estula_BnF837_13">de</w>
+                  <w xml:id="w_Estula_BnF837_14">p<ex>er</ex>e</w>
+                  <w xml:id="w_Estula_BnF837_15"><ex>et</ex></w>
+                  <w xml:id="w_Estula_BnF837_16">de</w>
+                  <w xml:id="w_Estula_BnF837_17">mere</w>
+                  <pc xml:id="w_Estula_BnF837_18">
+                     <choice>
+                        <orig/>
+                        <reg>,</reg>
+                     </choice>
+                  </pc>
+               </l>
+               <l n="3">
+                  <lb n="3"/>
+                  <w xml:id="w_Estula_BnF837_19"><ex>et</ex></w>
+                  <w xml:id="w_Estula_BnF837_20">tout</w>
+                  <w xml:id="w_Estula_BnF837_21">sanz</w>
+                  <w xml:id="w_Estula_BnF837_22">autre</w>
+                  <w xml:id="w_Estula_BnF837_23"><ex>com</ex>paignie</w>
+                  <pc xml:id="w_Estula_BnF837_24">
+                     <choice>
+                        <orig/>
+                        <reg>.</reg>
+                     </choice>
+                  </pc>
+               </l>
+               <l n="4">
+                  <lb n="4"/>
+                  <w xml:id="w_Estula_BnF837_25"><choice><orig>p</orig><reg>P</reg></choice>o<choice><orig>u</orig><reg>v</reg></choice>retez</w>
+                  <w xml:id="w_Estula_BnF837_26">fu</w>
+                  <w xml:id="w_Estula_BnF837_27">bien</w>
+                  <w xml:id="w_Estula_BnF837_28">lor</w>
+                  <w xml:id="w_Estula_BnF837_29">amie</w>
+               </l>
+               <l n="5">
+                  <lb n="5"/>
+                  <w xml:id="w_Estula_BnF837_30">q<ex>ua</ex>r</w>
+                  <w xml:id="w_Estula_BnF837_31">so<choice><orig>u</orig><reg>v</reg></choice>e<ex>n</ex>t</w>
+                  <w xml:id="w_Estula_BnF837_32">fu</w>
+                  <w xml:id="w_Estula_BnF837_33">en</w>
+                  <w xml:id="w_Estula_BnF837_34">lor</w>
+                  <w xml:id="w_Estula_BnF837_35"><ex>com</ex>paingne</w>
+               </l>
+               <l n="6">
+                  <lb n="6"/>
+                  <w xml:id="w_Estula_BnF837_36"><ex>et</ex></w>
+                  <w xml:id="w_Estula_BnF837_37">c’</w>
+                  <w xml:id="w_Estula_BnF837_38">est</w>
+                  <w xml:id="w_Estula_BnF837_39">la</w>
+                  <w xml:id="w_Estula_BnF837_40">riens</w>
+                  <w xml:id="w_Estula_BnF837_41">q<ex>ui</ex></w>
+                  <w xml:id="w_Estula_BnF837_42">plus</w>
+                  <w xml:id="w_Estula_BnF837_43">mehaingne</w>
+               </l>
+               <l n="7">
+                  <lb n="7"/>
+                  <w xml:id="w_Estula_BnF837_44">cels</w>
+                  <w xml:id="w_Estula_BnF837_45">entor</w>
+                  <w xml:id="w_Estula_BnF837_46">q<ex>ui</ex></w>
+                  <w xml:id="w_Estula_BnF837_47">ele</w>
+                  <w xml:id="w_Estula_BnF837_48">se</w>
+                  <w xml:id="w_Estula_BnF837_49">tient</w>
+                  <pc xml:id="w_Estula_BnF837_50">
+                     <choice>
+                        <orig/>
+                        <reg>:</reg>
+                     </choice>
+                  </pc>
+               </l>
+               <l n="8">
+                  <lb n="8"/>
+                  <w xml:id="w_Estula_BnF837_51">nus</w>
+                  <w xml:id="w_Estula_BnF837_52">si</w>
+                  <w xml:id="w_Estula_BnF837_53">granz</w>
+                  <w xml:id="w_Estula_BnF837_54">malages</w>
+                  <w xml:id="w_Estula_BnF837_55">ne</w>
+                  <w xml:id="w_Estula_BnF837_56">vie<ex>n</ex>t</w>
+                  <pc xml:id="w_Estula_BnF837_57">
+                     <choice>
+                        <orig/>
+                        <reg>!</reg>
+                     </choice>
+                  </pc>
+               </l>
+               </lg>
+            <lg>
+               <l n="23">
+                  <lb n="23"/>
+                  <w xml:id="w_Estula_BnF837_142"><ex>et</ex></w>
+                  <w xml:id="w_Estula_BnF837_143">en</w>
+                  <w xml:id="w_Estula_BnF837_144">l’</w>
+                  <w xml:id="w_Estula_BnF837_145">e<space type="degl"/>stable</w>
+                  <w xml:id="w_Estula_BnF837_146">des</w>
+                  <w xml:id="w_Estula_BnF837_147">brebis</w>
+                  <pc xml:id="w_Estula_BnF837_148">
+                     <choice>
+                        <orig/>
+                        <reg>.</reg>
+                     </choice>
+                  </pc>
+               </l>
+               </lg>
+            </div>
+      </body>
+   </text>
+</TEI>

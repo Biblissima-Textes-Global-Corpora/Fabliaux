@@ -1,0 +1,14 @@
+{
+  "namespace": "froLit",
+  "catalog": "fabliaux-catalog.xml",
+  "catalog_title": "Corpus Fabliaux (BFM / ENS de Lyon) - TEI P5, Dapytains edition",
+  "upstream_git": "https://gitlab.huma-num.fr/fabliaux/public/fabliaux-textes-diffusion.git",
+  "upstream_web": "https://gitlab.huma-num.fr/fabliaux/public/fabliaux-textes-diffusion",
+  "upstream_ref": "main",
+  "upstream_dir": "TEI",
+  "project_page": "https://ciham.cnrs.fr/fabliaux/",
+  "bfm_portal": "https://txm.bfm-corpus.org/",
+  "biblissima_api": "https://data.biblissima.fr/w/api.php",
+  "biblissima_entity": "https://data.biblissima.fr/entity/",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+}
