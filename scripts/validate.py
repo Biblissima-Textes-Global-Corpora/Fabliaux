@@ -1,5 +1,6 @@
-"""Validate converted files against the CLLG TEI schema: RelaxNG (schema/cllg-tei.rng) and the Schematron
-rules shipped with it (schema/cllg-tei.sch.xml).
+"""Validate converted files against the Biblissima TEI profile: RelaxNG (schema/biblissima.rng) and the Schematron
+rules shipped with it (schema/biblissima.sch). Both are built from the ODD of the schema repository
+(https://github.com/Biblissima-Textes-Global-Corpora/schema).
 
     python scripts/validate.py data/**/*.xml            # exit 1 if anything is invalid
     python scripts/validate.py --quiet data
@@ -20,17 +21,19 @@ TEI_NS = "http://www.tei-c.org/ns/1.0"
 
 
 def load_rng():
-    return etree.RelaxNG(etree.parse(str(ROOT / "schema" / "cllg-tei.rng")))
+    return etree.RelaxNG(etree.parse(str(ROOT / "schema" / "biblissima.rng")))
 
 
 def load_rules():
     """[(context, [(kind, test, message, role)], {let name: value})] from the .sch file."""
-    sch = etree.parse(str(ROOT / "schema" / "cllg-tei.sch.xml"))
+    sch = etree.parse(str(ROOT / "schema" / "biblissima.sch"))
     rules = []
     for rule in sch.iterfind(".//s:rule", SCH_NS):
         lets = {l.get("name"): l.get("value") for l in rule.iterfind("s:let", SCH_NS)}
         checks = []
         for c in rule:
+            if not isinstance(c.tag, str):   # comments
+                continue
             kind = etree.QName(c).localname
             if kind in ("assert", "report"):
                 checks.append((kind, c.get("test"), " ".join("".join(c.itertext()).split()), c.get("role")))
@@ -51,7 +54,7 @@ class Schematron:
         doc = self.proc.parse_xml(xml_file_name=str(path))
         xp.set_context(xdm_item=doc)
         for context, checks, lets in self.rules:
-            nodes = xp.evaluate(f"//{context}" if not context.startswith(("/", "(")) else context)  # context patterns are relative
+            nodes = xp.evaluate(f"//({context})" if not context.startswith(("/", "(")) else context)  # context patterns are relative
             if nodes is None:
                 continue
             for i in range(nodes.size):

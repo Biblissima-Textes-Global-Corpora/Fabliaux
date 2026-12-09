@@ -16,7 +16,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Registry, catalog and Dapytains load
         run: python scripts/check_catalog.py --workers 4
-      - name: RNG and Schematron (CLLG profile)
+      - name: RNG and Schematron (Biblissima profile)
         run: python scripts/validate.py data --quiet
       - name: HookTest
         run: hooktest fabliaux-catalog.xml

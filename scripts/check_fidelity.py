@@ -1,5 +1,6 @@
-"""The conversion must not change the text. For every upstream file, compare the text of <text> (blanks removed)
-with the text of the converted file; report the first difference.
+"""The conversion must not change the text of the edition. For every upstream file, compare the text of <text> (blanks
+removed) with the text of the converted file; report the first difference. The source has both readings of each editorial
+choice; the profile keeps one (reg, corr, expan), so orig, sic and abbr are left out of the source text when they are one half of a choice (a lone sic is the only reading).
 
     python scripts/check_fidelity.py [--upstream upstream/TEI] [--workers 4]
 
@@ -17,9 +18,19 @@ from fab_lib import ROOT, T, config, read_header
 from build_corpus import data_path, sync_registry
 
 
+NOT_KEPT = {T + "orig", T + "sic", T + "abbr"}
+
+
 def squeeze(path):
     root = etree.parse(str(path)).getroot()
     text = root.find(T + "text")
+    for e in [e for e in text.iter() if e.tag in NOT_KEPT and e.getparent().tag == T + "choice"]:   # the other reading of a pair
+        tail, parent = e.tail, e.getparent()
+        if tail:
+            prev = e.getprevious()
+            if prev is not None: prev.tail = (prev.tail or "") + tail
+            else: parent.text = (parent.text or "") + tail
+        parent.remove(e)
     return re.sub(r"\s+", "", "".join(text.itertext()))
 
 

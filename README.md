@@ -1,7 +1,7 @@
 # Fabliaux → Dapytains / CLLG corpus
 
 The TEI P5 texts of the [Fabliaux project](https://ciham.cnrs.fr/fabliaux/) (Base de français médiéval, ENS de Lyon / IHRIM),
-converted to the CLLG TEI profile (`schema/cllg-tei.rng`, `schema/cllg-tei.sch.xml`) and organised as a
+converted to the [Biblissima TEI profile](https://github.com/Biblissima-Textes-Global-Corpora/schema) (`schema/biblissima.rng`, `schema/biblissima.sch`) and organised as a
 [Dapytains](https://github.com/distributed-text-services/dapytains) corpus, with
 [Biblissima](https://data.biblissima.fr) identifiers for authors, works and manuscripts when available.
 
@@ -22,22 +22,27 @@ fabliau the same data (`bibl type="other-witness"`). Page images (`pb/@facs`) ar
 `publicationStmt` keeps the BFM interface page (`ref type="bfm-interface"`, `http://catalog.bfm-corpus.org/fabliaux/<id>`),
 the GitLab source file (`bfm-source`), the TEI-TXM version (`bfm-tei-txm`), the project page, the BFM identifier and the DOI.
 
-## Edition and base text
+## Edition: one reading per editorial choice
 
 The sources record the editor's choices with `choice` (`orig`/`reg` for letters, punctuation, capitals, u/v, i/j;
-`sic`/`corr`; `ex` for resolved abbreviations). The CLLG profile has none of these, so both readings are kept:
+`sic`/`corr`; `abbr`/`expan`, `ex` for resolved abbreviations). The Biblissima profile keeps **one** reading of each pair,
+under its own tag: the editor's reading.
 
 ```xml
-<seg type="choice">
-  <seg type="base-text" subtype="orig">u</seg>
-  <seg type="edition" subtype="reg">v</seg>
-</seg>
+<!-- source -->  <choice><orig>u</orig><reg>v</reg></choice>
+<!-- here   -->  <reg>v</reg>
 ```
 
-An empty `orig` is a punctuation mark the editor adds; `<space type="degl"/>` is a word division of the manuscript the
-edition does not keep. `xsl/fabliaux-reading-view.xsl` (param `reading` = `edition` | `base-text`) produces a single
-reading: `del` is dropped in both, `supplied` and `ex` only in the base text, `surplus` only in the edition.
+`reg`, `corr` and `expan` stay as elements, so the interventions of the editor remain visible. `orig`, `sic` and `abbr` are
+not kept when they are one half of a pair (a `sic` with no correction is the only reading and stays as text). An empty `orig` is a
+punctuation mark the editor adds: only the `reg` is left. The word divisions of the manuscript the edition does not keep
+(`<space type="degl"/>`) are not kept either. `supplied`, `surplus`, `gap`, `add` and `del` are kept.
 Tokens (`w`, `pc`) are unwrapped; blanks are rebuilt from `w/@join`, apostrophes, hyphens and punctuation.
+`scripts/check_fidelity.py` checks that the text of each file equals the text of the source, edition reading.
+
+The conversion runs in two stages (`scripts/build_corpus.py`): `xsl/fabliaux-convert.xsl` (identifiers, header, citation
+structure, tokens) then `xsl/biblissima/adapters/Fabliaux-to-biblissima.xsl` (profile rules, shared with the other Biblissima
+corpora). `schema/biblissima.rng` and `schema/biblissima.sch` are copies of the profile built from the ODD of the schema repository.
 
 Citation: verse lines (`l/@n`, unique in each file) through `citeStructure`
 (`/TEI/text/body/div[@type='edition']/descendant::l`). Headings, notes and prose stay in the text, without reference.
@@ -57,7 +62,7 @@ python scripts/fetch_upstream.py          # sparse clone into upstream/, writes 
 python scripts/lookup_biblissima.py       # new authors / works
 python scripts/build_corpus.py            # convert, rebuild fabliaux-catalog.xml (--check: dry run)
 python scripts/check_fidelity.py          # converted text == source text
-python scripts/validate.py data --quiet   # RNG + Schematron
+python scripts/validate.py data --quiet   # RNG + Schematron of the Biblissima profile
 python scripts/check_catalog.py           # registry lint, up-to-date check, Dapytains load
 hooktest fabliaux-catalog.xml
 pytest tests
@@ -65,7 +70,7 @@ pytest tests
 
 ## GitHub workflows
 
-- `ci.yml`: catalog check, RNG/Schematron, HookTest.
+- `ci.yml`: catalog check, RNG/Schematron (Biblissima profile), HookTest.
 - `schema.yml`: pytest (XSL unit tests, schema validity).
 - `update.yml`: weekly cron (Monday 04:17 UTC) and manual run; fetches the source, converts, checks and opens a pull
   request when something changed. The conversion date is the date of the source commit: builds are deterministic.

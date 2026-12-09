@@ -1,4 +1,4 @@
-"""The fixture conversion and the committed corpus must satisfy the CLLG RNG and Schematron rules."""
+"""The fixture conversion and the committed corpus must satisfy the Biblissima RNG and Schematron rules."""
 import pytest
 from lxml import etree
 
@@ -20,3 +20,9 @@ def test_committed_corpus_is_valid(rng):
     assert files, "data/ is empty"
     bad = [str(f.relative_to(ROOT)) for f in files if not rng.validate(etree.parse(str(f)))]
     assert not bad, bad[:10]
+
+
+def test_fixture_satisfies_the_schematron(estula, tmp_path):
+    f = tmp_path / "estula.xml"
+    f.write_bytes(etree.tostring(estula))
+    assert validate.Schematron().check(f) == []

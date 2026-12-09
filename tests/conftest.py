@@ -18,17 +18,22 @@ def saxon():
 
 @pytest.fixture(scope="session")
 def convert(saxon):
-    """convert(path, xsl='fabliaux-to-cllg.xsl', **params) -> lxml root"""
+    """convert(path, stage=2, **params) -> lxml root. Stage 1 is xsl/fabliaux-convert.xsl, stage 2 adds the Biblissima
+    profile (xsl/biblissima/adapters/Fabliaux-to-biblissima.xsl), as scripts/build_corpus.py does."""
     from lxml import etree
     p, xp = saxon
+    s1 = xp.compile_stylesheet(stylesheet_file=str(ROOT / "xsl" / "fabliaux-convert.xsl"))
+    s2 = xp.compile_stylesheet(stylesheet_file=str(ROOT / "xsl" / "biblissima" / "adapters" / "Fabliaux-to-biblissima.xsl"))
 
-    def run(src, xsl="fabliaux-to-cllg.xsl", **params):
-        ex = xp.compile_stylesheet(stylesheet_file=str(ROOT / "xsl" / xsl))
+    def run(src, stage=2, **params):
         defaults = {"registry": (ROOT / "registry" / "registry.xml").as_uri(), "namespace": "froLit",
-                    "conversion-date": "2026-12-03"} if xsl == "fabliaux-to-cllg.xsl" else {}
+                    "conversion-date": "2026-12-03"}
         for k, v in {**defaults, **params}.items():
-            ex.set_parameter(k, p.make_string_value(v))
-        return etree.fromstring(ex.transform_to_string(source_file=str(src)).encode())
+            s1.set_parameter(k, p.make_string_value(v))
+        out = s1.transform_to_string(source_file=str(src))
+        if stage == 2:
+            out = s2.transform_to_string(xdm_node=p.parse_xml(xml_text=out))
+        return etree.fromstring(out.encode())
 
     return run
 

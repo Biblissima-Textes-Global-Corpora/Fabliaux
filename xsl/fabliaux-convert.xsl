@@ -1,22 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  fabliaux-to-cllg.xsl - Fabliaux TEI P5 (gitlab.huma-num.fr/fabliaux, directory TEI; one file per manuscript witness)
-  -> CLLG TEI profile (schema/cllg-tei.rng + schema/cllg-tei.sch.xml), Dapytains-ready.
+  fabliaux-convert.xsl - Fabliaux TEI P5 (gitlab.huma-num.fr/fabliaux, directory TEI; one file per manuscript witness)
+  -> TEI with the identifiers, header and citation structure of the Dapytains corpus. First stage of the conversion:
+  the second stage (xsl/biblissima/adapters/Fabliaux-to-biblissima.xsl) brings the result into the Biblissima profile
+  (scripts/build_corpus.py runs both).
 
   XSLT 2.0 (Saxon-HE / saxonche).
 
-    saxon -xsl:xsl/fabliaux-to-cllg.xsl -s:TEI/Estula_BnF-837.xml -o:out.xml registry=registry/registry.xml
+    saxon -xsl:xsl/fabliaux-convert.xsl -s:TEI/Estula_BnF-837.xml -o:out.xml registry=registry/registry.xml
 
   Principles
   * The text is the Fabliaux edition. Nothing is rewritten, only re-tagged. Tokens (w, pc) are unwrapped; blanks between
     tokens follow w/@join and the punctuation, apostrophes and hyphens. Lemma / POS are not in the source.
-  * Edition vs base text. The source encodes editorial work as <choice><orig/><reg/></choice> (graphy, punctuation,
-    capitals, u/v, i/j), <corr>/<sic>, <ex>, <supplied>, <surplus>, <space type="degl"/> (word division of the
-    manuscript) and <subst>/<del>/<add>. The profile has none of the first ones, so
-      <choice><orig>u</orig><reg>v</reg></choice>   becomes
-      <seg type="choice"><seg type="base-text" subtype="orig">u</seg><seg type="edition" subtype="reg">v</seg></seg>
-    "edition" is the reading of the editor, "base-text" the reading of the manuscript. xsl/fabliaux-reading-view.xsl
-    turns the result into a pure "edition" or a pure "base-text" reading.
+  * Editorial work stays in TEI: <choice><orig/><reg/></choice> (graphy, punctuation, capitals, u/v, i/j), <corr>/<sic>,
+    <abbr>/<expan>/<ex>, <supplied>, <surplus>, <subst>/<del>/<add> are kept under their own names. The second stage keeps
+    one reading of each pair (reg, corr, expan) under its own tag, as the profile requires.
   * The sourceDesc of the source lists every manuscript of the corpus. Only the witness of the file (type="main") and the
     other witnesses of the same fabliau are kept, as <bibl type="witness|other-witness">, with locus, shelfmark and the
     Biblissima / Arlima / Jonas / IIIF links of the manuscript.
@@ -147,8 +145,8 @@
         <xsl:for-each select="tei:fileDesc/tei:seriesStmt/tei:ab">
           <p><xsl:value-of select="normalize-space(.)"/></p>
         </xsl:for-each>
-        <p>Conversion : ce fichier est dérivé du fichier TEI P5 du projet Fabliaux (<xsl:value-of select="$upstream-web"/>, branche <xsl:value-of select="$upstream-ref"/><xsl:if test="$upstream-commit != ''">, révision <xsl:value-of select="$upstream-commit"/></xsl:if>) par xsl/fabliaux-to-cllg.xsl. Le texte n'est pas modifié. Les mots (w) et signes de ponctuation (pc) ne sont pas conservés comme éléments ; les blancs sont reconstruits d'après w/@join.</p>
-        <p>Édition et texte de base : les choix éditoriaux sont explicités par seg/@type. seg[@type='choice'] regroupe seg[@type='edition'] (lecture de l'éditeur : reg, corr) et seg[@type='base-text'] (lecture du manuscrit : orig, sic). seg[@type='ex'] marque les lettres d'une abréviation résolue ; space[@type='degl'] marque une séparation de mots du manuscrit (déglutination) que l'édition ne reproduit pas ; supplied et surplus signalent ce que l'éditeur a ajouté ou jugé superflu.</p>
+        <p>Conversion : ce fichier est dérivé du fichier TEI P5 du projet Fabliaux (<xsl:value-of select="$upstream-web"/>, branche <xsl:value-of select="$upstream-ref"/><xsl:if test="$upstream-commit != ''">, révision <xsl:value-of select="$upstream-commit"/></xsl:if>) par xsl/fabliaux-convert.xsl puis xsl/biblissima/adapters/Fabliaux-to-biblissima.xsl. Le texte n'est pas modifié, mais une seule lecture est gardée pour chaque choix éditorial. Les mots (w) et signes de ponctuation (pc) ne sont pas conservés comme éléments ; les blancs sont reconstruits d'après w/@join.</p>
+        <p>Choix éditoriaux : la lecture de l'éditeur est gardée sous sa propre balise (reg, corr, expan) ; la lecture du manuscrit (orig, sic, abbr) n'est pas conservée. Les séparations de mots du manuscrit (space[@type='degl']) que l'édition ne reproduit pas ne sont pas conservées non plus.</p>
         <xsl:call-template name="refsDecl"><xsl:with-param name="edition" select="$edition"/></xsl:call-template>
         <xsl:call-template name="classDecl"/>
       </encodingDesc>
@@ -158,7 +156,7 @@
       </profileDesc>
       <revisionDesc>
         <xsl:apply-templates select="tei:revisionDesc/tei:change"/>
-        <change when="{$conversion-date}">Conversion vers le profil CLLG / Dapytains (xsl/fabliaux-to-cllg.xsl).</change>
+        <change when="{$conversion-date}">Conversion vers le profil Biblissima / Dapytains (xsl/fabliaux-convert.xsl, xsl/biblissima/adapters/Fabliaux-to-biblissima.xsl).</change>
       </revisionDesc>
     </teiHeader>
   </xsl:template>
@@ -418,36 +416,10 @@
   <xsl:template match="tei:quote"><quote><xsl:apply-templates select="@* | node()"/></quote></xsl:template>
   <xsl:template match="tei:emph"><hi rend="emph"><xsl:apply-templates select="@* except @rend | node()"/></hi></xsl:template>
 
-  <!-- editorial work: edition vs base text -->
-  <xsl:template match="tei:choice">
-    <seg type="choice">
-      <xsl:apply-templates select="tei:corr | tei:reg | tei:expan | tei:ex | tei:sic | tei:orig | tei:abbr | text()[normalize-space()]" mode="choice"/>
-    </seg>
-  </xsl:template>
-  <xsl:template match="tei:corr | tei:reg | tei:expan" mode="choice"><xsl:apply-templates select="."/></xsl:template>
-  <xsl:template match="tei:sic | tei:orig" mode="choice"><xsl:apply-templates select="."/></xsl:template>
-  <xsl:template match="tei:abbr" mode="choice"><seg type="base-text"><xsl:apply-templates select="@* | node()"/></seg></xsl:template>
-  <xsl:template match="tei:ex" mode="choice"><xsl:apply-templates select="."/></xsl:template>
-  <xsl:template match="text()" mode="choice"><xsl:apply-templates select="."/></xsl:template>
-  <xsl:template match="tei:corr | tei:reg | tei:expan">
-    <seg type="edition">
-      <xsl:attribute name="subtype" select="local-name()"/>
-      <xsl:apply-templates select="@xml:id | @resp | @cert | @source | @rend | @n"/>
-      <xsl:if test="@type"><xsl:attribute name="ana" select="concat('#', bfm:slug(@type))"/></xsl:if>
-      <xsl:apply-templates select="node()"/>
-    </seg>
-  </xsl:template>
-  <xsl:template match="tei:sic | tei:orig">
-    <seg type="base-text">
-      <xsl:attribute name="subtype" select="local-name()"/>
-      <xsl:apply-templates select="@xml:id | @resp | @cert | @source | @rend | @n"/>
-      <xsl:apply-templates select="node()"/>
-    </seg>
-  </xsl:template>
-  <xsl:template match="tei:ex"><seg type="ex"><xsl:apply-templates select="node()"/></seg></xsl:template>
-  <xsl:template match="tei:add"><seg type="add"><xsl:if test="@place"><xsl:attribute name="subtype" select="@place"/></xsl:if><xsl:apply-templates select="node()"/></seg></xsl:template>
-  <xsl:template match="tei:subst"><seg type="subst"><xsl:apply-templates select="@xml:id | node()"/></seg></xsl:template>
-  <xsl:template match="tei:damage"><seg type="damage"><xsl:apply-templates select="@xml:id | node()"/></seg></xsl:template>
+  <!-- editorial work: kept in TEI (choice, orig, reg, sic, corr, abbr, expan, ex, add, subst, damage are copied by the default rule).
+       Only the blanks between the readings of a choice are dropped. -->
+  <xsl:template match="tei:choice"><choice><xsl:apply-templates select="*"/></choice></xsl:template>
+  <xsl:template match="tei:subst"><subst><xsl:apply-templates select="@xml:id | *"/></subst></xsl:template>
   <xsl:template match="tei:soCalled | tei:mentioned | tei:cit">
     <seg type="{local-name()}"><xsl:apply-templates select="@xml:id | @xml:lang | @rend | node()"/></seg>
   </xsl:template>
@@ -457,11 +429,8 @@
   <!-- seg already in the BFM file: keep its type -->
   <xsl:template match="tei:seg"><seg><xsl:apply-templates select="@* | node()"/></seg></xsl:template>
 
-  <!-- stage directions -->
-  <xsl:template match="tei:stage[parent::tei:div or parent::tei:sp or parent::tei:body or parent::tei:front or parent::tei:back]">
-    <p rend="stage"><xsl:apply-templates select="@xml:id | @xml:lang | node()"/></p>
-  </xsl:template>
-  <xsl:template match="tei:stage"><seg type="stage"><xsl:apply-templates select="@xml:id | @xml:lang | node()"/></seg></xsl:template>
+  <!-- stage directions: stage, wherever they stand -->
+  <xsl:template match="tei:stage"><stage><xsl:apply-templates select="@xml:id | @xml:lang | @type | node()"/></stage></xsl:template>
 
   <!-- cast list -->
   <xsl:template match="tei:castList"><list type="castList"><xsl:apply-templates select="node()"/></list></xsl:template>

@@ -6,7 +6,8 @@
   1. reads the header of every upstream file                      (fab_lib.read_header)
   2. completes registry/authors.tsv and registry/works.tsv        (new author / work -> a row to curate)
   3. writes registry/registry.xml, the lookup table given to the stylesheet
-  4. converts every file with xsl/fabliaux-to-cllg.xsl                  -> data/<author>/<work>/<author>.<work>.<version>.xml
+  4. converts every file with xsl/fabliaux-convert.xsl, then xsl/biblissima/adapters/Fabliaux-to-biblissima.xsl
+                                                                  -> data/<author>/<work>/<author>.<work>.<version>.xml
   5. writes the Dapytains collection file                          -> fabliaux-catalog.xml
   6. removes the data files of texts that are gone upstream
 
@@ -23,7 +24,8 @@ from pathlib import Path
 
 from fab_lib import (AUTHORS_TSV, AUTHOR_COLS, ROOT, WORKS_TSV, WORK_COLS, config, read_header, read_tsv, slug, write_tsv)
 
-XSL = ROOT / "xsl" / "fabliaux-to-cllg.xsl"
+XSL = ROOT / "xsl" / "fabliaux-convert.xsl"                                   # stage 1: Fabliaux TEI -> corpus TEI
+PROFILE_XSL = ROOT / "xsl" / "biblissima" / "adapters" / "Fabliaux-to-biblissima.xsl"  # stage 2: Biblissima profile
 REGISTRY_XML = ROOT / "registry" / "registry.xml"
 DCT = "http://purl.org/dc/terms/"
 BIB = "https://textes.biblissima.fr"
@@ -102,16 +104,19 @@ def _executable():
         import saxonche
         p = saxonche.PySaxonProcessor(license=False)
         _proc["p"] = p
-        _proc["x"] = p.new_xslt30_processor().compile_stylesheet(stylesheet_file=str(XSL))
-    return _proc["p"], _proc["x"]
+        xp = p.new_xslt30_processor()
+        _proc["x"] = xp.compile_stylesheet(stylesheet_file=str(XSL))
+        _proc["profile"] = xp.compile_stylesheet(stylesheet_file=str(PROFILE_XSL))
+    return _proc["p"], _proc["x"], _proc["profile"]
 
 
 def convert(job):
     src, params = job
-    p, x = _executable()
+    p, x, profile = _executable()
     for k, v in params.items():
         x.set_parameter(k, p.make_string_value(v))
-    return x.transform_to_string(source_file=str(src))
+    stage1 = p.parse_xml(xml_text=x.transform_to_string(source_file=str(src)))
+    return profile.transform_to_string(xdm_node=stage1)
 
 
 def write_if_changed(path, content, check, changed):
